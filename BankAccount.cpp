@@ -1,20 +1,21 @@
 #include "BankAccount.h"
 #include <iostream>
 
-BankAccount::BankAccount(const std::string name) : ownerName(name), balance(0) {}
+BankAccount::BankAccount(const std::string name) : ownerName(name), balance(0), transactions() {}
 
 double BankAccount::getBalance() const{
 	return balance;
 }
 
 void BankAccount::deposit(double amount) {
-	if (balance <= 0)
+	if (amount <= 0)
 	{
 		std::cout << "Invalid withraval amount!\n\n";
 		return;
 	}
 
 	balance += amount;
+	transactions.emplace_back("Deposit", amount);
 	writeOutNewBalance();
 }
 
@@ -26,8 +27,13 @@ void BankAccount::withdraw(double amount) {
 	else 
 	{
 		balance -= amount;
+		transactions.emplace_back("Withdraw", amount);
 		writeOutNewBalance();
 	}
+}
+
+std::vector<Transaction> BankAccount::getTransactions() {
+	return transactions;
 }
 
 void BankAccount::displayInfo() const {
