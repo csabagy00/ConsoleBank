@@ -71,6 +71,17 @@ Testing/
 .vs/
 *.user
 *.suo
+*.tlog
+*.lastbuildstate
+
+# Visual Studio / C++
+*.idb
+*.pdb
+*.ilk
+*.obj
+*.pch
+*.tlog
+*.lastbuildstate
 
 # Build directories
 [Bb]in/
@@ -78,3 +89,11 @@ Testing/
 
 # Visual Studio generated files
 *.vsidx
+
+# Build output
+[Bb]in/
+[Oo]bj/
+Debug/
+Release/
+x64/
+x86/
