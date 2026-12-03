@@ -42,6 +42,13 @@
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
+Debug/
+Release/
+ConsoleBank/x64/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
 
 # CMake generated files
 CMakeFiles/
