@@ -11,5 +11,8 @@ void Transaction::display() {
 
 	if (type == TransactionType::Withdrawal)
 		std::cout << "Transaction type: " << typeString << " | Amount: -" << amount << "\n";
+}
 
+TransactionType Transaction::getType() {
+	return type;
 }

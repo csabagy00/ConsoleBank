@@ -16,4 +16,5 @@ public:
 	Transaction(TransactionType type, double amount);
 
 	void display();
+	TransactionType getType();
 };
