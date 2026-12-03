@@ -1,4 +1,4 @@
-# CConsole
+# ConsoleBank
 A simple console-based banking application developed in C++ as a personal learning project.
 
 ## Features
