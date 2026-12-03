@@ -15,7 +15,7 @@ void BankAccount::deposit(double amount) {
 	}
 
 	balance += amount;
-	transactions.emplace_back("Deposit", amount);
+	transactions.emplace_back(TransactionType::Deposit, amount);
 	writeOutNewBalance();
 }
 
@@ -27,7 +27,7 @@ void BankAccount::withdraw(double amount) {
 	else 
 	{
 		balance -= amount;
-		transactions.emplace_back("Withdraw", amount);
+		transactions.emplace_back(TransactionType::Withdrawal, amount);
 		writeOutNewBalance();
 	}
 }

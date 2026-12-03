@@ -1,8 +1,15 @@
 #include "Transaction.h"
 #include <iostream>
 
-Transaction::Transaction(std::string type, double amount) : type(type), amount(amount) { }
+Transaction::Transaction(TransactionType type, double amount) : type(type), amount(amount) { }
 
 void Transaction::display() {
-	std::cout << "Transaction type: " << type << " | Amount: " << amount << "\n";
+	std::string typeString = this->type == TransactionType::Deposit ? "Deposit" : "Withdrawal";
+
+	if (type == TransactionType::Deposit)
+		std::cout << "Transaction type: " << typeString << " | Amount: " << amount << "\n";
+
+	if (type == TransactionType::Withdrawal)
+		std::cout << "Transaction type: " << typeString << " | Amount: -" << amount << "\n";
+
 }

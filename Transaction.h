@@ -1,13 +1,19 @@
 #pragma once
 #include <string>
+
+enum class TransactionType {
+	Deposit,
+	Withdrawal
+};
+
 class Transaction
 {
 private:
-	std::string type;
+	TransactionType type;
 	double amount;
 
 public:
-	Transaction(std::string type, double amount);
+	Transaction(TransactionType type, double amount);
 
 	void display();
 };
