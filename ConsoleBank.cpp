@@ -1,7 +1,10 @@
 #include <iostream>
 #include <optional>
 #include "BankAccount.h"
+#include "AccountInfo.h"
+#include "AccountSerializer.h"
 #include <algorithm>
+#include <fstream>
 
 static int getNumberInput() {
     int number = 0;
@@ -108,22 +111,39 @@ void transactionsMenu(BankAccount& account) {
     }
 }
 
+static BankAccount getBankAccount(AccountSerializer serializer) {
+    AccountInfo info = serializer.loadAccount();
+
+    if (info.name.empty())
+    {
+        std::string ownerName;
+        std::cout << "Enter a name to create an account:\n";
+        std::cin >> ownerName;
+        std::cout << "\n";
+
+        std::cout << "Account created\n\n";
+
+        return BankAccount(ownerName);
+    }
+
+    std::cout << "Account loaded\n\n";
+
+    BankAccount account = BankAccount(info.name, info.balance);
+    account.setTransactions(info.transactions);
+
+    return account;
+}
+
 int main()
 {
     std::cout << "=====================\n     Bank Account    \n=====================\n";
 
-    std::string ownerName;
+    AccountSerializer serializer;
+
     double amount;
     int chosenOption  = 0;
 
-    std::cout << "Enter a name to create an account:\n";
-    std::cin >> ownerName;
-    std::cout << "\n";
-
-    BankAccount account(ownerName);
-
-    std::cout << "Account created\n\n";
-    
+    BankAccount account = getBankAccount(serializer);
 
     while (chosenOption != 6)
     {
@@ -162,6 +182,7 @@ int main()
                 account.displayInfo();
                 break;
             case 6:
+                serializer.saveAccount(account);
                 return 0;
             default:
                 std::cout << "Please enter a valid number\n\n";
