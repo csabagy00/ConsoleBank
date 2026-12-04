@@ -106,3 +106,6 @@ x64/
 x86/
 
 account.json
+
+# NuGet packages
+packages/
