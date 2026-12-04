@@ -13,6 +13,7 @@ A simple console-based banking application developed in C++ as a personal learni
 - C++
 - Object-Oriented Programming (OOP)
 - STL (std::vector, std::string, etc.)
+- nlohmann/json Library (JSON serialization and deserialization)
 
 ## Purpose
 This project was created to practice C++ fundamentals, object-oriented programming, classes, references, vectors, and basic input handling while building a simple banking application.
