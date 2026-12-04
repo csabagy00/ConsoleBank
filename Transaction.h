@@ -17,4 +17,5 @@ public:
 
 	void display();
 	TransactionType getType();
+	double getAmount();
 };

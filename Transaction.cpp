@@ -16,3 +16,7 @@ void Transaction::display() {
 TransactionType Transaction::getType() {
 	return type;
 }
+
+double Transaction::getAmount() {
+	return amount;
+}
