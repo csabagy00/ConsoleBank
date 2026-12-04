@@ -2,6 +2,11 @@
 #include <iostream>
 
 BankAccount::BankAccount(const std::string name) : ownerName(name), balance(0), transactions() {}
+BankAccount::BankAccount(const std::string name, double balance) : ownerName(name), balance(balance), transactions() {}
+
+std::string BankAccount::getOwnerName() {
+	return ownerName;
+}
 
 double BankAccount::getBalance() const{
 	return balance;
@@ -43,4 +48,8 @@ void BankAccount::displayInfo() const {
 
 void BankAccount::writeOutNewBalance() const {
 	std::cout << "New balance: " << balance << "\n\n";
+}
+
+void BankAccount::setTransactions(std::vector<Transaction> list) {
+	transactions = list;
 }

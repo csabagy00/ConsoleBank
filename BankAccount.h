@@ -13,11 +13,14 @@ private:
 
 public:
 	BankAccount(std::string name);
+	BankAccount(std::string name, double balance);
 
+	std::string getOwnerName();
 	double getBalance() const;
 	void deposit(double amount);
 	void withdraw(double amount);
 	std::vector<Transaction> getTransactions();
 	void displayInfo() const;
+	void setTransactions(std::vector<Transaction> transactions);
 };
 
