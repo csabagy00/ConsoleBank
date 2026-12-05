@@ -6,20 +6,7 @@
 #include <algorithm>
 #include <fstream>
 
-static int getNumberInput() {
-    int number = 0;
-
-    std::cin >> number;
-
-    while (!std::cin >> number) {
-        std::cout << "Please enter a number\n";
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "\n";
-    }
-
-    return number;
-}
+static std::vector<BankAccount> getBankAccounts(AccountSerializer serializer) {
 
 std::vector<Transaction> filterTransactions(std::vector<Transaction>& all, TransactionType transactionType) {
     std::vector<Transaction> filtered;
