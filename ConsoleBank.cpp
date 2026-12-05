@@ -111,10 +111,12 @@ void transactionsMenu(BankAccount& account) {
     }
 }
 
-static BankAccount getBankAccount(AccountSerializer serializer) {
-    AccountInfo info = serializer.loadAccount();
+static std::vector<BankAccount> getBankAccount(AccountSerializer serializer) {
+    std::vector<AccountInfo> infos = serializer.loadAccount();
 
-    if (info.name.empty())
+    std::vector<BankAccount> accounts;
+
+    if (infos.empty())
     {
         std::string ownerName;
         std::cout << "Enter a name to create an account:\n";
@@ -123,15 +125,21 @@ static BankAccount getBankAccount(AccountSerializer serializer) {
 
         std::cout << "Account created\n\n";
 
-        return BankAccount(ownerName);
+        accounts.push_back(BankAccount(ownerName));
+
+        return accounts;
     }
 
     std::cout << "Account loaded\n\n";
 
-    BankAccount account = BankAccount(info.name, info.balance);
-    account.setTransactions(info.transactions);
+    for (AccountInfo& info : infos) {
+        BankAccount account = BankAccount(info.name, info.balance);
+        account.setTransactions(info.transactions);
 
-    return account;
+        accounts.push_back(account);
+    }
+
+    return accounts;
 }
 
 int main()
@@ -142,8 +150,18 @@ int main()
 
     double amount;
     int chosenOption  = 0;
+    int accountIndex = 0;
 
-    BankAccount account = getBankAccount(serializer);
+    std::vector<BankAccount> accounts = getBankAccount(serializer);
+
+    std::cout << "Choose an account:\n";
+
+    for (size_t i = 0; i < accounts.size(); i++)
+        std::cout << i + 1 << ". " << accounts[i].getOwnerName() << "\n";
+
+    accountIndex = getNumberInput();
+
+    BankAccount account = accounts[accountIndex - 1];
 
     while (chosenOption != 6)
     {

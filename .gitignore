@@ -105,7 +105,7 @@ Release/
 x64/
 x86/
 
-account.json
+accounts.json
 
 # NuGet packages
 packages/

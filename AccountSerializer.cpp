@@ -10,6 +10,19 @@ json AccountSerializer::transactionToJson(Transaction& transaction) {
 	return j;
 }
 
+json AccountSerializer::accountToJson(BankAccount& account) {
+	json j;
+
+	j["name"] = account.getOwnerName();
+	j["balance"] = account.getBalance();
+	j["transactions"] = nlohmann::json::array();
+
+	for (Transaction& transaction : account.getTransactions())
+		j["transactions"].push_back(transactionToJson(transaction));
+
+	return j;
+}
+
 Transaction AccountSerializer::transactionFromJson(json& j) {
 
 	TransactionType type = j.at("type") == "Deposit" ? TransactionType::Deposit : TransactionType::Withdrawal;
@@ -18,32 +31,8 @@ Transaction AccountSerializer::transactionFromJson(json& j) {
 	return Transaction(type, amount);
 }
 
-void AccountSerializer::saveAccount(BankAccount& account) {
-	json j;
-
-	j["name"] = account.getOwnerName();
-	j["balance"] = account.getBalance();
-	j["transactions"] = nlohmann::json::array();
-
-	for (Transaction& transaction : account.getTransactions()) 
-		j["transactions"].push_back(transactionToJson(transaction));
-	
-	std::ofstream file("account.json");
-
-	if (file.is_open())
-		file << j.dump(4);
-}
-
-AccountInfo AccountSerializer::loadAccount() {
+AccountInfo AccountSerializer::accountFromJson(json& j) {
 	AccountInfo info{};
-
-	std::ifstream file("account.json");
-
-	if (!file.is_open())
-		return info;
-
-	json j;
-	file >> j;
 
 	info.name = j["name"];
 	info.balance = j["balance"];
@@ -53,4 +42,46 @@ AccountInfo AccountSerializer::loadAccount() {
 	};
 
 	return info;
+}
+
+void AccountSerializer::saveAccount(BankAccount& account) {
+	json j;
+	json loggedAccount = accountToJson(account);
+	json accounts;
+
+	j["accounts"] = nlohmann::json::array();
+	j["accounts"].push_back(loggedAccount);
+	
+	std::ifstream loadfile("accounts.json");
+
+	if (loadfile.is_open() && accounts.contains("accounts")) {
+		loadfile >> accounts;
+		loadfile.close();
+
+		for (json& acc : accounts.at("accounts")) {
+			if (acc.at("name") != loggedAccount["name"])
+				j["accounts"].push_back(acc);
+		}
+	}
+
+	std::ofstream file("accounts.json");
+	file << j.dump(4);
+}
+
+std::vector<AccountInfo> AccountSerializer::loadAccount() {
+	std::vector<AccountInfo> infos{};
+
+	std::ifstream file("accounts.json");
+
+	if (!file.is_open())
+		return infos;
+
+	json j;
+	file >> j;
+
+	for (json& info : j.at("accounts")) {
+		infos.push_back(accountFromJson(info));
+	}
+
+	return infos;
 }

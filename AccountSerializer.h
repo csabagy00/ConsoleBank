@@ -11,8 +11,10 @@ class AccountSerializer
 {
 public:
 	json transactionToJson(Transaction& transaction);
+	json accountToJson(BankAccount& account);
 	Transaction transactionFromJson(json& j);
+	AccountInfo accountFromJson(json& j);
 	void saveAccount(BankAccount& account);
-	AccountInfo loadAccount();
+	std::vector<AccountInfo> loadAccount();
 };
 
