@@ -144,6 +144,8 @@
     <ClCompile Include="BankAccount.cpp" />
     <ClCompile Include="ConsoleBank.cpp" />
     <ClCompile Include="Transaction.cpp" />
+    <ClCompile Include="TransactionMenu.cpp" />
+    <ClCompile Include="Utilities.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AccountInfo.h" />
@@ -151,6 +153,8 @@
     <ClInclude Include="BankAccount.h" />
     <ClInclude Include="ConsoleBank.h" />
     <ClInclude Include="Transaction.h" />
+    <ClInclude Include="TransactionMenu.h" />
+    <ClInclude Include="Utilities.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
