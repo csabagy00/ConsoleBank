@@ -16,33 +16,36 @@ int Utilities::getNumberInput() {
     return number;
 }
 
-std::vector<BankAccount> Utilities::getBankAccounts(AccountSerializer serializer) {
-    std::vector<AccountInfo> infos = serializer.loadAccount();
+//std::vector<BankAccount> Utilities::getBankAccounts(AccountSerializer serializer) {
+//    std::vector<AccountInfo> infos = serializer.loadAccount();
+//
+//    std::vector<BankAccount> accounts;
+//
+//    if (infos.empty())
+//    {
+//        accounts.push_back(createAccount());
+//        return accounts;
+//    }
+//
+//    std::cout << "Account loaded\n\n";
+//
+//    for (AccountInfo& info : infos) {
+//        BankAccount account = BankAccount(info.name, info.balance);
+//        account.setTransactions(info.transactions);
+//
+//        accounts.push_back(account);
+//    }
+//
+//    return accounts;
+//}
 
-    std::vector<BankAccount> accounts;
-
-    if (infos.empty())
-    {
-        std::string ownerName;
-        std::cout << "Enter a name to create an account:\n";
-        std::cin >> ownerName;
-        std::cout << "\n";
-
-        std::cout << "Account created\n\n";
-
-        accounts.push_back(BankAccount(ownerName));
-
-        return accounts;
-    }
-
-    std::cout << "Account loaded\n\n";
-
-    for (AccountInfo& info : infos) {
-        BankAccount account = BankAccount(info.name, info.balance);
-        account.setTransactions(info.transactions);
-
-        accounts.push_back(account);
-    }
-
-    return accounts;
-}
+//BankAccount Utilities::createAccount() {
+//    std::string ownerName;
+//    std::cout << "Enter a name to create an account:\n";
+//    std::cin >> ownerName;
+//    std::cout << "\n";
+//
+//    std::cout << "Account created\n\n";
+//
+//    return BankAccount(ownerName);
+//}
