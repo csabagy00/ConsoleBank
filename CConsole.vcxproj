@@ -140,6 +140,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AccountSelection.cpp" />
     <ClCompile Include="AccountSerializer.cpp" />
     <ClCompile Include="BankAccount.cpp" />
     <ClCompile Include="ConsoleBank.cpp" />
@@ -149,6 +150,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AccountInfo.h" />
+    <ClInclude Include="AccountSelection.h" />
     <ClInclude Include="AccountSerializer.h" />
     <ClInclude Include="BankAccount.h" />
     <ClInclude Include="ConsoleBank.h" />
