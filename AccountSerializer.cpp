@@ -49,19 +49,36 @@ void AccountSerializer::saveAccount(BankAccount& account) {
 	json loggedAccount = accountToJson(account);
 	json accounts;
 
-	j["accounts"] = nlohmann::json::array();
-	j["accounts"].push_back(loggedAccount);
-	
 	std::ifstream loadfile("accounts.json");
 
-	if (loadfile.is_open() && accounts.contains("accounts")) {
+	if (loadfile.is_open()) {
 		loadfile >> accounts;
 		loadfile.close();
 
-		for (json& acc : accounts.at("accounts")) {
-			if (acc.at("name") != loggedAccount["name"])
-				j["accounts"].push_back(acc);
+		if (accounts.contains("accounts")) {
+			for (json& acc : accounts.at("accounts")) {
+				if (acc.at("name") != loggedAccount["name"])
+					j["accounts"].push_back(acc);
+				else
+					j["accounts"].push_back(loggedAccount);
+			}
+
+			bool accountExists = std::any_of(
+				j["accounts"].begin(),
+				j["accounts"].end(),
+				[&loggedAccount](json& account) {
+					return account["name"] == loggedAccount["name"];
+				}
+			);
+
+			if (!accountExists) 
+				j["accounts"].push_back(loggedAccount);
 		}
+	}
+	else
+	{
+		j["accounts"] = nlohmann::json::array();
+		j["accounts"].push_back(loggedAccount);
 	}
 
 	std::ofstream file("accounts.json");
