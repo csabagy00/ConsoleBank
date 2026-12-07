@@ -1,33 +1,21 @@
 #include <iostream>
 #include <fstream>
 #include "BankAccount.h"
-#include "AccountInfo.h"
 #include "AccountSerializer.h"
 #include "Utilities.h"
 #include "TransactionMenu.h"
+#include "AccountSelection.h"
 
 int main()
 {
-    std::cout << "=====================\n     Bank Account    \n=====================\n";
-
     AccountSerializer serializer;
 
     double amount;
     int chosenOption  = 0;
-    int accountIndex = 0;
+    
+    BankAccount account = AccountSelection::selectAccount(serializer);
 
-    std::vector<BankAccount> accounts = Utilities::getBankAccounts(serializer);
-
-    std::cout << "Choose an account:\n";
-
-    for (size_t i = 0; i < accounts.size(); i++)
-        std::cout << i + 1 << ". " << accounts[i].getOwnerName() << "\n";
-
-    accountIndex = Utilities::getNumberInput();
-
-    BankAccount account = accounts[accountIndex - 1];
-
-    while (chosenOption != 6)
+    while (chosenOption != 7)
     {
         std::cout << "=====================\n     Bank Account    \n=====================\n";
 
@@ -36,12 +24,12 @@ int main()
             << "3. Withdraw money\n"
             << "4. Transactions\n"
             << "5. Account information\n"
-            << "6. Exit\n\n";
+            << "6. Switch account\n"
+            << "7. Exit\n\n";
 
         std::cout << "Choose an option:\n";
         chosenOption = Utilities::getNumberInput();
         std::cout << "\n";
-        ;
 
         switch (chosenOption) {
             case 1:
@@ -64,6 +52,10 @@ int main()
                 account.displayInfo();
                 break;
             case 6:
+                serializer.saveAccount(account);
+                account = AccountSelection::selectAccount(serializer);
+                break;
+            case 7:
                 serializer.saveAccount(account);
                 return 0;
             default:
