@@ -2,11 +2,12 @@
 A simple console-based banking application developed in C++ as a personal learning project.
 
 ## Features
-- Create a bank account with an account holder's name
+- Create multiple bank account with an account holder's name
 - Check account balance and account information
 - Deposit and withdraw money
 - View transaction history
 - Filter transactions by type (deposits and withdrawals)
+- Switch between accounts
 - Basic input validation
 
 ## Technologies
